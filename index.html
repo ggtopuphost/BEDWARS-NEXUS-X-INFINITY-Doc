@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18"><title>BEDWARS NEXUS X — INFINITY Documentation</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--bg:#080c16;--line:rgba(148,163,184,.16);--cyan:#42e8d1}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,rgba(80,105,255,.16),transparent 35%),var(--bg);color:#e8eef8;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+a{color:#75e8df;text-decoration:none}a:hover{color:#b7fff7}
+.topbar{height:70px;position:sticky;top:0;z-index:50;background:rgba(8,12,22,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1500px;margin:auto}
+.sidebar{position:sticky;top:70px;height:calc(100vh - 70px);overflow:auto;border-right:1px solid var(--line);padding:24px 17px}
+.content{padding:40px clamp(18px,5vw,72px) 90px;max-width:1100px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#42e8d1,#648cff);display:grid;place-items:center;color:#07121b;font-weight:950}
+.nav-link{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#9eacc0;font-size:13px;margin:3px 0}
+.nav-link:hover,.nav-link.active{background:#42e8d115;color:#eafffc}.nav-dot{width:6px;height:6px;border-radius:50%;background:#506178}.nav-link.active .nav-dot{background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.search{width:100%;background:#0a1320;border:1px solid var(--line);border-radius:10px;padding:11px;color:white;outline:none}
+.hero{border:1px solid var(--line);border-radius:24px;padding:clamp(24px,5vw,48px);background:linear-gradient(135deg,#142438,#0d1423);margin-bottom:25px}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);font-weight:800}
+.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.06;letter-spacing:-.045em;font-weight:900;margin:15px 0}
+.hero p{color:#a9b8ca;max-width:620px;line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;max-width:650px}
+.stat{background:#ffffff09;border:1px solid var(--line);border-radius:14px;padding:14px}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:#93a4bb}
+.doc-section{background:#101827bd;border:1px solid var(--line);border-radius:19px;padding:clamp(20px,3.5vw,36px);margin:20px 0;scroll-margin-top:90px}
+.doc-section h1{font-size:29px;font-weight:850;margin:0 0 22px}.doc-section h2{font-size:21px;font-weight:800;margin:30px 0 13px;color:#dffdfa}.doc-section h3{font-size:16px;font-weight:750;margin:23px 0 10px;color:#b9c9ff}
+.doc-section p,.doc-section li{color:#b3c0d1;line-height:1.8;font-size:14px}.doc-section ul,.doc-section ol{padding-left:22px;margin:10px 0 18px}.doc-section li{margin:5px 0}.doc-section strong{color:#f0f6ff}
+.doc-section code{background:#07111e;border:1px solid #26374b;border-radius:6px;padding:2px 6px;color:#7df4e2;font-size:.9em}
+.doc-section pre{background:#060b13;border:1px solid #243449;border-radius:12px;padding:17px;overflow:auto;color:#b9f7ed;font-size:13px;line-height:1.7;margin:14px 0 20px}.doc-section pre code{border:0;background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:500px;font-size:13px}th{text-align:left;color:#8cefe3;background:#142536}td,th{padding:12px 14px;border-bottom:1px solid var(--line)}td{color:#b7c5d7}tr:last-child td{border:0}
+blockquote{border-left:3px solid var(--cyan);padding:10px 15px;margin:15px 0;background:#42e8d10b;color:#b8c9d7}hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.mobile-menu{display:none}.footer{text-align:center;color:#718198;font-size:12px;margin:40px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{display:none;position:fixed;z-index:60;top:70px;left:0;right:0;bottom:0;height:auto;background:#0a101d}.sidebar.open{display:block}.mobile-menu{display:inline-flex}.content{padding:22px 15px 60px}.doc-section{padding:20px;margin:14px 0}}
+@media(max-width:430px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+</style></head><body>
+<header class="topbar"><div class="max-w-[1500px] mx-auto h-full px-4 md:px-7 flex items-center justify-between">
+<div class="flex items-center gap-3"><button id="menuBtn" class="mobile-menu border border-slate-700 rounded-lg px-3 py-2 text-sm">☰</button><div class="brand-mark">NX</div><div><div class="font-black tracking-wide">NEXUS <span style="color:#42e8d1">INFINITY</span></div><div class="text-[10px] tracking-[.18em] text-slate-500 uppercase">Administrator docs</div></div></div>
+<a class="text-xs border border-slate-700 rounded-lg px-3 py-2" href="https://github.com/ggtopuphost/BEDWARS-NEXUS-X-INFINITY" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<div class="layout"><aside class="sidebar" id="sidebar"><div class="text-[10px] uppercase tracking-[.2em] text-slate-600 font-bold px-3 mb-3">Documentation</div><input class="search mb-4" id="search" placeholder="Search documentation..."><a class="nav-link" href="#section-0"><span class="nav-dot"></span>Overview</a>
+<a class="nav-link" href="#section-1"><span class="nav-dot"></span>Installation</a>
+<a class="nav-link" href="#section-2"><span class="nav-dot"></span>Quick Start</a>
+<a class="nav-link" href="#section-3"><span class="nav-dot"></span>Commands</a>
+<a class="nav-link" href="#section-4"><span class="nav-dot"></span>Arena Setup</a>
+<a class="nav-link" href="#section-5"><span class="nav-dot"></span>Configuration</a>
+<a class="nav-link" href="#section-6"><span class="nav-dot"></span>Database</a>
+<a class="nav-link" href="#section-7"><span class="nav-dot"></span>Add-ons</a>
+<a class="nav-link" href="#section-8"><span class="nav-dot"></span>Velocity Proxy</a>
+<a class="nav-link" href="#section-9"><span class="nav-dot"></span>Web Dashboard</a>
+<a class="nav-link" href="#section-10"><span class="nav-dot"></span>Security &amp; Permissions</a>
+<a class="nav-link" href="#section-11"><span class="nav-dot"></span>Troubleshooting</a></aside>
+<main class="content"><div class="hero"><div class="eyebrow">Administrator handbook</div><h1>BEDWARS NEXUS<br><span style="background:linear-gradient(90deg,#42e8d1,#7898ff);-webkit-background-clip:text;background-clip:text;color:transparent">X — INFINITY</span></h1><p>A practical guide to installing, configuring, operating and securing your BedWars server ecosystem. Based on the supplied project documentation and packaged artifacts.</p><div class="stats"><div class="stat"><strong>24</strong><span>Packaged add-ons</span></div><div class="stat"><strong>Java 25</strong><span>Target runtime</span></div><div class="stat"><strong>26.2</strong><span>Paper / Minecraft target</span></div></div></div>
+<div class="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-3 text-xs text-amber-100/80 leading-relaxed mb-6"><b class="text-amber-200">Compatibility notice:</b> The supplied package targets Minecraft/Paper 26.2 and Java 25. Test all features and add-ons on a staging server. Folia and older versions are not verified.</div>
+<section class="doc-section" id="section-0"><h1>BEDWARS NEXUS X — INFINITY</h1>
+<h2>Administrator Documentation</h2>
+<p>This documentation is based on inspection of the supplied <code>BEDWARS-NEXUS-INFINITY.zip</code> package and its bundled Markdown guides, YAML templates, JAR metadata, and Web Dashboard files.</p>
+<blockquote><strong>Important verification note:</strong> The supplied ZIP is a packaged distribution, not a complete source repository. It contains runtime JARs, documentation, configuration templates, checksums, and dashboard build output. It does not include the Gradle wrapper/build scripts or Java source tree needed to rebuild the project.</blockquote>
+<h2>Package requirements stated by the project</h2>
+<ul>
+<li>Minecraft Java Edition <strong>26.2</strong></li>
+<li>Paper API <strong>26.2.build.135-stable</strong></li>
+<li>Java <strong>25</strong></li>
+<li>Velocity API <strong>4.4.1</strong> only when using the proxy component</li>
+<li>Optional: MySQL 8+/MariaDB 11+, Redis 7+, Docker for the dashboard</li>
+</ul>
+<p>Do not assume compatibility with older Paper/Minecraft versions. Confirm the exact server build and Java runtime before production deployment.</p>
+<h2>Package contents</h2>
+<ul>
+<li><code>Nexus-Core.jar</code> — Paper plugin entry point (<code>BedWarsNexusCore</code>, version 1.0.0)</li>
+<li><code>Nexus-Intelligence.jar</code> — arena intelligence component</li>
+<li><code>Nexus-Velocity.jar</code> — Velocity proxy plugin</li>
+<li><code>Nexus-CLI.jar</code> — standalone CLI JAR</li>
+<li><code>Nexus-Addons/</code> — 24 add-on JARs</li>
+<li><code>WebDashboard/</code> — built dashboard client and Node.js server, with Docker files</li>
+<li><code>Documentation/</code> — project-supplied guides</li>
+<li><code>Config-Templates/</code> — YAML templates and English/Bengali language bundles</li>
+<li><code>Checksums/SHA256SUMS.txt</code> — package checksums</li>
+</ul>
+<h2>First installation</h2>
+<ol>
+<li>Back up your server and stop it.</li>
+<li>Confirm that the server is Paper 26.2 and that it runs Java 25.</li>
+<li>Copy <code>Nexus-Core.jar</code> to <code>&lt;server&gt;/plugins/</code>.</li>
+<li>Copy only the add-ons you intend to use from <code>Nexus-Addons/</code> to <code>&lt;server&gt;/plugins/BedWarsNexus/addons/</code>.</li>
+<li>Start the server once so the plugin can create its data/configuration directory.</li>
+<li>Review the generated configuration before opening the server to players.</li>
+<li>Run <code>/nexus status</code>, <code>/nexus diagnose</code>, and <code>/nexus addons</code>.</li>
+<li>Configure and validate an arena before enabling public matchmaking.</li>
+</ol>
+<p>Keep <code>Nexus-Intelligence.jar</code> and <code>Nexus-CLI.jar</code> out of the Paper <code>plugins/</code> folder unless the project provides a separate installation procedure for them. The bundled docs describe Intelligence as an arena intelligence component and CLI as a standalone command-line artifact, but do not give a server-plugin installation step for either.</p>
+<h2>Documentation index</h2>
+<ul>
+<li><a href="INSTALLATION.md">Installation</a></li>
+<li><a href="QUICK-START.md">Quick start</a></li>
+<li><a href="COMMANDS.md">Commands</a></li>
+<li><a href="ARENA-SETUP.md">Arena setup</a></li>
+<li><a href="CONFIGURATION.md">Configuration</a></li>
+<li><a href="DATABASE.md">Database</a></li>
+<li><a href="VELOCITY.md">Velocity network</a></li>
+<li><a href="WEB-DASHBOARD.md">Web dashboard</a></li>
+<li><a href="SECURITY.md">Permissions and security</a></li>
+<li><a href="TROUBLESHOOTING.md">Troubleshooting and limitations</a></li>
+<li><a href="ADDONS.md">Add-on reference</a></li>
+</ul>
+<h2>Important operational caveats</h2>
+<p>The project&#x27;s own troubleshooting guide states:</p>
+<ul>
+<li>Folia region-threading is not enabled/advertised because live testing was not performed.</li>
+<li>Physical block rollback requires binding a live chunk/schematic copier through <code>WorldManagerAddon</code>.</li>
+<li>Training bots are bounded rule-based simulations, not human-level AI or packet-spoofed fake players.</li>
+<li>The web control center provides authenticated REST APIs and SSE audit updates; live server-to-web telemetry should be deployed behind TLS/reverse proxy.</li>
+</ul>
+<p>Before production launch, validate all advertised features on a staging server. See <a href="TROUBLESHOOTING.md">Troubleshooting</a>.</p></section>
+<section class="doc-section" id="section-1"><h1>Installation</h1>
+<h2>1. Requirements</h2>
+<div class='table-wrap'><table><thead><tr><th>Component</th><th>Project-stated target</th></tr></thead><tbody>
+<tr><td>Minecraft Java</td><td>26.2</td></tr>
+<tr><td>Server software</td><td>Paper 26.2</td></tr>
+<tr><td>Paper API</td><td><code>26.2.build.135-stable</code></td></tr>
+<tr><td>Java</td><td>25</td></tr>
+<tr><td>Proxy (optional)</td><td>Velocity API 4.4.1</td></tr>
+<tr><td>Database (optional)</td><td>MySQL 8+ or MariaDB 11+</td></tr>
+<tr><td>Cache/pub-sub (optional)</td><td>Redis 7+</td></tr>
+<tr><td>Dashboard (optional)</td><td>Docker</td></tr>
+</tbody></table></div>
+<p>Use a Java 25 runtime for both the Minecraft server and any Java-side tools. The project troubleshooting guide associates <code>Unsupported class file major version 69</code> with using Java 25.</p>
+<h2>2. Install the Paper core</h2>
+<ol>
+<li>Stop the Paper server.</li>
+<li>Back up the server directory.</li>
+<li>Copy <code>Nexus-Core.jar</code> into the server&#x27;s <code>plugins/</code> directory.</li>
+<li>Create <code>plugins/BedWarsNexus/addons/</code> if it does not exist.</li>
+<li>Copy selected add-on JARs from <code>Nexus-Addons/</code> into that <code>addons/</code> directory.</li>
+<li>Start the server and watch the console.</li>
+<li>Run:</li>
+</ol>
+<p>   ```text</p>
+<p>   /nexus status</p>
+<p>   /nexus diagnose</p>
+<p>   /nexus addons</p>
+<p>   ```</p>
+<p>The project guide says the first start generates the configuration files and language bundles.</p>
+<h2>3. Install add-ons</h2>
+<p>Add-ons belong in:</p>
+<pre><code>&lt;server&gt;/plugins/BedWarsNexus/addons/</code></pre>
+<p>Do not put them beside <code>Nexus-Core.jar</code> unless the runtime&#x27;s generated configuration explicitly changes the add-on directory. The template sets <code>addons-directory: &quot;addons&quot;</code>.</p>
+<p>Install a small number first, verify <code>/nexus addons</code>, then add more. The loader is documented as isolating add-on failures so a failed optional add-on should not take down the core, but verify this behavior on your exact build.</p>
+<h2>4. First boot checklist</h2>
+<ul>
+<li>☐ Paper starts with Java 25.</li>
+<li>☐ <code>Nexus-Core.jar</code> appears enabled in <code>/plugins</code>.</li>
+<li>☐ No dependency or class-version errors appear in console.</li>
+<li>☐ <code>/nexus status</code> reports healthy/ready state.</li>
+<li>☐ <code>/nexus diagnose</code> has no unresolved critical issue.</li>
+<li>☐ <code>/nexus addons</code> shows the intended add-ons and their state.</li>
+<li>☐ Generated YAML files are backed up before editing.</li>
+<li>☐ An arena has been scanned/generated and reviewed before enabling.</li>
+</ul>
+<h2>5. Updating</h2>
+<ol>
+<li>Stop all BedWars servers cleanly.</li>
+<li>Back up <code>plugins/BedWarsNexus/</code>.</li>
+<li>Back up the database (<code>/nexus backup</code> or <code>mysqldump</code> for MySQL/MariaDB).</li>
+<li>Replace the core and updated add-on JARs.</li>
+<li>Start the server.</li>
+<li>Run <code>/nexus status</code>, <code>/nexus diagnose</code>, and <code>/nexus addons</code>.</li>
+</ol>
+<p>The project says its <code>SchemaMigrator</code> applies versioned transactional schema migrations automatically. Still keep a restorable backup.</p></section>
+<section class="doc-section" id="section-2"><h1>Quick Start</h1>
+<p>After installing the core on a compatible Paper 26.2 server with Java 25:</p>
+<h2>1. Check server health</h2>
+<pre><code>/nexus status
+/nexus diagnose
+/nexus addons</code></pre>
+<h2>2. Generate a procedural arena</h2>
+<p>The bundled guide gives this example:</p>
+<pre><code>/nexus setup auto sky_citadel 2026
+/nexus arena inspect sky_citadel
+/nexus intelligence fairness</code></pre>
+<p>The automatic setup is described as generating a deterministic floating-island arena and validating team symmetry, fairness, spawn clearance, and generators.</p>
+<h2>3. Review before enabling</h2>
+<p>Inspect warnings and unassigned objects. Do not enable an arena that has unresolved ownership or fairness warnings.</p>
+<pre><code>/nexus arena enable sky_citadel</code></pre>
+<h2>4. Simulate a match</h2>
+<pre><code>/nexus match simulate sky_citadel</code></pre>
+<h2>5. Open the admin GUI</h2>
+<pre><code>/nexus admin</code></pre>
+<p>The command examples above are taken from the supplied project documentation. The package does not provide a complete per-command argument reference for every subcommand; use the in-game command help/tab completion and verify on a staging server.</p></section>
+<section class="doc-section" id="section-3"><h1>Commands Reference</h1>
+<p>The core plugin declares the root command:</p>
+<pre><code>/nexus &lt;subcommand&gt;</code></pre>
+<p>Aliases declared in <code>Nexus-Core.jar</code>:</p>
+<ul>
+<li><code>/bw</code></li>
+<li><code>/bwn</code></li>
+<li><code>/nexusx</code></li>
+</ul>
+<h2>Commands documented by the package</h2>
+<div class='table-wrap'><table><thead><tr><th>Command</th><th>Purpose / documented usage</th></tr></thead><tbody>
+<tr><td><code>/nexus status</code></td><td>Lifecycle state, arenas, matches, add-ons, storage engine</td></tr>
+<tr><td><code>/nexus diagnose</code></td><td>Health diagnostics</td></tr>
+<tr><td><code>/nexus admin</code></td><td>Opens permission-validated Admin GUI</td></tr>
+<tr><td><code>/nexus arena list</code></td><td>List arenas</td></tr>
+<tr><td><code>/nexus arena create</code></td><td>Create arena</td></tr>
+<tr><td><code>/nexus arena delete &lt;id&gt;</code></td><td>Delete arena</td></tr>
+<tr><td><code>/nexus arena clone ...</code></td><td>Clone arena; exact argument syntax not specified</td></tr>
+<tr><td><code>/nexus arena reset &lt;id&gt;</code></td><td>Reset arena</td></tr>
+<tr><td><code>/nexus arena inspect &lt;id&gt;</code></td><td>Inspect arena</td></tr>
+<tr><td><code>/nexus arena enable &lt;id&gt;</code></td><td>Enable arena</td></tr>
+<tr><td><code>/nexus arena disable &lt;id&gt;</code></td><td>Disable arena</td></tr>
+<tr><td><code>/nexus match start ...</code></td><td>Start a match; exact arguments not fully specified</td></tr>
+<tr><td><code>/nexus match stop ...</code></td><td>Stop a match</td></tr>
+<tr><td><code>/nexus match simulate &lt;arenaId&gt;</code></td><td>Simulate match lifecycle</td></tr>
+<tr><td><code>/nexus match spectate ...</code></td><td>Spectate; exact arguments not specified</td></tr>
+<tr><td><code>/nexus player stats &lt;uuid&gt;</code></td><td>Player stats</td></tr>
+<tr><td><code>/nexus player inspect &lt;uuid&gt;</code></td><td>Inspect player</td></tr>
+<tr><td><code>/nexus player history &lt;uuid&gt;</code></td><td>Match history</td></tr>
+<tr><td><code>/nexus addons</code></td><td>List add-ons and isolated failure reasons</td></tr>
+<tr><td><code>/nexus addons enable &lt;id&gt;</code></td><td>Enable an add-on</td></tr>
+<tr><td><code>/nexus addons disable &lt;id&gt;</code></td><td>Disable an add-on</td></tr>
+<tr><td><code>/nexus addons reload &lt;id&gt;</code></td><td>Reload an add-on</td></tr>
+<tr><td><code>/nexus backup</code></td><td>Create a database/config backup</td></tr>
+<tr><td><code>/nexus performance</code></td><td>Show TPS, MSPT, JVM heap usage</td></tr>
+<tr><td><code>/nexus reload</code></td><td>Reload YAML configs and language bundles</td></tr>
+<tr><td><code>/nexus setup auto &lt;arenaId&gt; [seed]</code></td><td>Procedural arena generation</td></tr>
+<tr><td><code>/nexus scan &lt;arenaId&gt; &lt;radius&gt;</code></td><td>Scan an existing arena</td></tr>
+<tr><td><code>/nexus intelligence topology</code></td><td>Analyze topology</td></tr>
+<tr><td><code>/nexus intelligence fairness</code></td><td>Analyze fairness</td></tr>
+<tr><td><code>/nexus intelligence report</code></td><td>Display intelligence report</td></tr>
+</tbody></table></div>
+<h2>Notes</h2>
+<ul>
+<li>The table only includes syntax explicitly supported by the bundled documentation or examples.</li>
+<li>The docs do not specify every required argument for clone, match start/stop, or spectate. Do not assume an argument order.</li>
+<li>Use <code>/nexus addons</code> to inspect exact add-on IDs and failure messages.</li>
+<li>Core permissions are declared in the JAR&#x27;s <code>plugin.yml</code>; see <a href="SECURITY.md">Security and permissions</a>.</li>
+</ul></section>
+<section class="doc-section" id="section-4"><h1>Arena Setup</h1>
+<p>The supplied project documentation describes two setup paths.</p>
+<h2>Option A — Procedural generation</h2>
+<p>Run:</p>
+<pre><code>/nexus setup auto &lt;arenaId&gt; [seed]</code></pre>
+<p>Example:</p>
+<pre><code>/nexus setup auto sky_citadel 2026</code></pre>
+<p>The project says this generates a deterministic floating-island arena and validates:</p>
+<ul>
+<li>Team symmetry</li>
+<li>Fairness</li>
+<li>Spawn clearance</li>
+<li>Generators</li>
+</ul>
+<p>Then inspect it:</p>
+<pre><code>/nexus arena inspect sky_citadel
+/nexus intelligence topology
+/nexus intelligence fairness
+/nexus intelligence report</code></pre>
+<p>Review warnings before enabling:</p>
+<pre><code>/nexus arena enable sky_citadel</code></pre>
+<h2>Option B — Scan an existing world</h2>
+<h3>1. Add marker signs</h3>
+<p>Place <code>[NEXUS]</code> marker signs. The second line identifies the marker:</p>
+<pre><code>[NEXUS]
+SPAWN:RED</code></pre>
+<p>Other marker values documented by the project:</p>
+<pre><code>BED:RED
+LOBBY
+SPECTATOR</code></pre>
+<p>Repeat the relevant team markers for the teams in your map.</p>
+<h3>2. Tag shop entities</h3>
+<p>The guide says to tag shop villagers with scoreboard tags:</p>
+<pre><code>nexus:shop
+nexus:upgrade</code></pre>
+<p>The first tag identifies shop villagers; the second identifies upgrade villagers.</p>
+<h3>3. Scan from the arena center</h3>
+<p>Stand at the arena center and run:</p>
+<pre><code>/nexus scan &lt;arenaId&gt; 32
+/nexus intelligence topology
+/nexus intelligence fairness
+/nexus intelligence report</code></pre>
+<h3>4. Resolve ambiguity</h3>
+<p>The intelligence engine uses structural heuristics, block signatures, entity metadata/tags, optional WorldGuard integration points, explicit marker signs, visual reports, and manual overrides.</p>
+<p>It intentionally refuses to silently guess when team ownership is ambiguous. If the report shows unassigned objects or requires manual review, correct the map markers or manual overrides before enabling the arena.</p>
+<h2>Important world-reset limitation</h2>
+<p>The project documentation says <code>ArenaManager.resetArena()</code> has active-match safety guards and snapshot verification hooks, but full physical block rollback requires connecting a live chunk/schematic file copier through <code>WorldManagerAddon</code>. Do not assume arena reset restores every changed block until that integration has been implemented and tested on your server.</p></section>
+<section class="doc-section" id="section-5"><h1>Configuration Reference</h1>
+<p>The package includes YAML templates under <code>Config-Templates/</code>. The project guide says the runtime creates its configuration files under:</p>
+<pre><code>plugins/BedWarsNexus/</code></pre>
+<p>It documents 14 configuration files plus language bundles. Template files included in the ZIP are listed below.</p>
+<h2>Files and purpose</h2>
+<div class='table-wrap'><table><thead><tr><th>File</th><th>Main purpose</th></tr></thead><tbody>
+<tr><td><code>config.yml</code></td><td>Language, server ID, logging, autosave, match timings</td></tr>
+<tr><td><code>database.yml</code></td><td>SQLite/MySQL/MariaDB, pool, Redis</td></tr>
+<tr><td><code>messages.yml</code></td><td>MiniMessage messages and prefix</td></tr>
+<tr><td><code>permissions.yml</code></td><td>Role-to-permission mappings</td></tr>
+<tr><td><code>arenas.yml</code></td><td>Arena loading, scan volume, void buffer</td></tr>
+<tr><td><code>generators.yml</code></td><td>Resource materials, intervals, stack limits</td></tr>
+<tr><td><code>shops.yml</code></td><td>Shop preset and categories</td></tr>
+<tr><td><code>matchmaking.yml</code></td><td>ELO spread, region awareness, party priority, reconnect</td></tr>
+<tr><td><code>ranked.yml</code></td><td>Ranked ratings, K-factor, placements, divisions</td></tr>
+<tr><td><code>security.yml</code></td><td>HMAC secret, audit logging, anti-exploit thresholds</td></tr>
+<tr><td><code>performance.yml</code></td><td>Executor pools, cache, generator tick consolidation</td></tr>
+<tr><td><code>addons.yml</code></td><td>Add-on discovery, directory, disabled add-ons</td></tr>
+<tr><td><code>network.yml</code></td><td>Velocity bridge settings</td></tr>
+<tr><td><code>web.yml</code></td><td>Web API URL, token, sync interval</td></tr>
+</tbody></table></div>
+<h2>Core settings</h2>
+<p><code>config.yml</code> template:</p>
+<pre><code>config-version: 1
+default-language: &quot;en&quot;
+server-id: &quot;${NEXUS_SERVER_ID:bedwars-node-1}&quot;
+debug-logging: false
+auto-save-interval-seconds: 120
+match:
+  countdown-seconds: 15
+  max-duration-seconds: 2400
+  sudden-death-seconds: 1800
+  friendly-fire: false
+  reconnect-window-seconds: 120</code></pre>
+<h2>Generator defaults</h2>
+<p><code>generators.yml</code> template:</p>
+<div class='table-wrap'><table><thead><tr><th>Resource</th><th>Material</th><th>Interval (ticks)</th><th>Max stack</th></tr></thead><tbody>
+<tr><td>Iron</td><td><code>IRON_INGOT</code></td><td>20</td><td>48</td></tr>
+<tr><td>Gold</td><td><code>GOLD_INGOT</code></td><td>160</td><td>16</td></tr>
+<tr><td>Diamond</td><td><code>DIAMOND</code></td><td>600</td><td>4</td></tr>
+<tr><td>Emerald</td><td><code>EMERALD</code></td><td>1200</td><td>2</td></tr>
+</tbody></table></div>
+<p>Minecraft normally runs at 20 ticks per second; the listed intervals correspond to 1, 8, 30, and 60 seconds respectively when the server is running at nominal tick rate.</p>
+<h2>Environment variable substitution</h2>
+<p>The project says string values support:</p>
+<pre><code>${ENV_VAR}
+${ENV_VAR:default}</code></pre>
+<p>Example:</p>
+<pre><code>mysql:
+  password: &quot;${NEXUS_DB_PASSWORD:}&quot;</code></pre>
+<p>Keep passwords and signing secrets out of publicly shared YAML files. Supply them through the server environment where possible.</p>
+<h2>Language files</h2>
+<p>Included:</p>
+<ul>
+<li><code>lang/en.yml</code> — English</li>
+<li><code>lang/bn.yml</code> — Bengali</li>
+</ul>
+<p>The project uses Adventure MiniMessage formatting. Preserve valid MiniMessage tags and placeholders such as <code>&lt;player&gt;</code>, <code>&lt;team&gt;</code>, <code>&lt;item&gt;</code>, and <code>&lt;permission&gt;</code> when editing messages.</p>
+<h2>Safe editing workflow</h2>
+<ol>
+<li>Stop or follow the documented safe reload procedure.</li>
+<li>Back up the file.</li>
+<li>Change one setting at a time.</li>
+<li>Validate YAML indentation and quoting.</li>
+<li>Run <code>/nexus reload</code> if appropriate.</li>
+<li>Check console and <code>/nexus diagnose</code>.</li>
+<li>Test the affected feature privately before reopening the server.</li>
+</ol></section>
+<section class="doc-section" id="section-6"><h1>Database and Storage</h1>
+<h2>Supported storage</h2>
+<p>The package documentation lists:</p>
+<ul>
+<li>SQLite — default standalone mode, WAL journal, single-writer HikariCP pool</li>
+<li>MySQL — connector <code>com.mysql:mysql-connector-j:9.7.0</code></li>
+<li>MariaDB — driver <code>org.mariadb.jdbc:mariadb-java-client:3.5.11</code></li>
+<li>Optional Redis — <code>redis.clients:jedis:8.1.0</code> for caching/pub-sub</li>
+</ul>
+<h2>Configuration</h2>
+<p>The <code>database.yml</code> template supports:</p>
+<pre><code>engine: &quot;${NEXUS_DB_ENGINE:sqlite}&quot;
+sqlite:
+  file: &quot;data/nexus.db&quot;
+mysql:
+  host: &quot;${NEXUS_DB_HOST:localhost}&quot;
+  port: 3306
+  database: &quot;${NEXUS_DB_NAME:bedwars_nexus}&quot;
+  username: &quot;${NEXUS_DB_USER:nexus}&quot;
+  password: &quot;${NEXUS_DB_PASSWORD:}&quot;
+  use-ssl: true</code></pre>
+<p>The supported engine values stated in the template are <code>sqlite</code>, <code>mysql</code>, and <code>mariadb</code>.</p>
+<h2>Schema versions</h2>
+<p>The documentation describes these schema migrations:</p>
+<ul>
+<li>v1: <code>nexus_players</code>, <code>nexus_matches</code>, <code>nexus_audit_logs</code></li>
+<li>v2: <code>nexus_economy_ledger</code> with unique <code>idempotency_key</code>, and <code>nexus_match_participants</code></li>
+<li>v3: <code>nexus_kv_store</code>, <code>nexus_antiexploit_signals</code></li>
+</ul>
+<p>The project says migrations are versioned and transactional.</p>
+<h2>Backup</h2>
+<p>Run:</p>
+<pre><code>/nexus backup</code></pre>
+<p>The project guide describes a consistent SQLite <code>VACUUM INTO</code> snapshot or a JSON logical export for MySQL/MariaDB.</p>
+<p>For MySQL/MariaDB, the project also mentions <code>mysqldump</code> as a backup option.</p>
+<p>Always test restoring a backup before relying on it for production recovery.</p></section>
+<section class="doc-section" id="section-7"><h1>Add-on Catalogue</h1>
+<p>The ZIP contains 24 add-on JARs. Their descriptors identify these modules:</p>
+<div class='table-wrap'><table><thead><tr><th>JAR</th><th>Descriptor ID</th><th>Description from JAR descriptor</th></tr></thead><tbody>
+<tr><td><code>Nexus-Party.jar</code></td><td><code>party</code></td><td>Parties, invitations, leaders, party queues, friends integration</td></tr>
+<tr><td><code>Nexus-APIExtensions.jar</code></td><td><code>apiextensions</code></td><td>Game mode registry, external API extensions, HMAC webhook providers</td></tr>
+<tr><td><code>Nexus-WorldManager.jar</code></td><td><code>worldmanager</code></td><td>Arena cloning, snapshots, integrity hashes, safe restoration guards</td></tr>
+<tr><td><code>Nexus-Automation.jar</code></td><td><code>automation</code></td><td>Event-triggered workflows and bounded cooldowns</td></tr>
+<tr><td><code>Nexus-Rewards.jar</code></td><td><code>rewards</code></td><td>Rewards</td></tr>
+<tr><td><code>Nexus-AntiExploit.jar</code></td><td><code>antiexploit</code></td><td>Anti-exploit</td></tr>
+<tr><td><code>Nexus-Bots.jar</code></td><td><code>bots</code></td><td>Training bots</td></tr>
+<tr><td><code>Nexus-ArenaStudio.jar</code></td><td><code>arenastudio</code></td><td>Arena studio</td></tr>
+<tr><td><code>Nexus-Replay.jar</code></td><td><code>replay</code></td><td>Replay</td></tr>
+<tr><td><code>Nexus-Quests.jar</code></td><td><code>quests</code></td><td>Quests</td></tr>
+<tr><td><code>Nexus-Training.jar</code></td><td><code>training</code></td><td>Training</td></tr>
+<tr><td><code>Nexus-Economy.jar</code></td><td><code>economy</code></td><td>Economy</td></tr>
+<tr><td><code>Nexus-Maps.jar</code></td><td><code>maps</code></td><td>Maps</td></tr>
+<tr><td><code>Nexus-Events.jar</code></td><td><code>events</code></td><td>Events</td></tr>
+<tr><td><code>Nexus-Bridge.jar</code></td><td><code>bridge</code></td><td>Proxy bridge</td></tr>
+<tr><td><code>Nexus-Reconnect.jar</code></td><td><code>reconnect</code></td><td>Reconnect</td></tr>
+<tr><td><code>Nexus-Cosmetics.jar</code></td><td><code>cosmetics</code></td><td>Cosmetics</td></tr>
+<tr><td><code>Nexus-Analytics.jar</code></td><td><code>analytics</code></td><td>Analytics</td></tr>
+<tr><td><code>Nexus-ShopPlus.jar</code></td><td><code>shopplus</code></td><td>Shop enhancements</td></tr>
+<tr><td><code>Nexus-BattlePass.jar</code></td><td><code>battlepass</code></td><td>Battle pass</td></tr>
+<tr><td><code>Nexus-Tournaments.jar</code></td><td><code>tournaments</code></td><td>Tournaments</td></tr>
+<tr><td><code>Nexus-Observability.jar</code></td><td><code>observability</code></td><td>Observability</td></tr>
+<tr><td><code>Nexus-Guilds.jar</code></td><td><code>guilds</code></td><td>Guilds</td></tr>
+<tr><td><code>Nexus-Ranked.jar</code></td><td><code>ranked</code></td><td>Ranked play</td></tr>
+</tbody></table></div>
+<p>Some descriptions above are shortened labels inferred from the JAR filename where the descriptor itself contains no detailed description. Treat those as module names, not a guarantee of every feature.</p>
+<h2>Installing and managing</h2>
+<ol>
+<li>Put the chosen JAR in <code>plugins/BedWarsNexus/addons/</code>.</li>
+<li>Ensure <code>addons.yml</code> has <code>auto-discover: true</code>.</li>
+<li>Restart the server or use the documented add-on management command if safe.</li>
+<li>Run:</li>
+</ol>
+<p>   ```text</p>
+<p>   /nexus addons</p>
+<p>   ```</p>
+<ol>
+<li>Check each module&#x27;s state and any isolated failure reason.</li>
+</ol>
+<p>Documented management commands:</p>
+<pre><code>/nexus addons
+/nexus addons enable &lt;id&gt;
+/nexus addons disable &lt;id&gt;
+/nexus addons reload &lt;id&gt;</code></pre>
+<h2>Package inspection warning</h2>
+<p>The supplied ZIP contains compiled add-on JARs with descriptors and only a small number of class entries per JAR. This documentation does not treat the descriptor descriptions as proof that every advertised workflow is complete or production-tested. Test each add-on in a private staging server before enabling it on a public network.</p></section>
+<section class="doc-section" id="section-8"><h1>Velocity Proxy Setup</h1>
+<p>Target: Velocity API <code>4.4.1</code>.</p>
+<p>This is an optional network setup. A standalone Paper server does not require Velocity or Redis.</p>
+<h2>Proxy installation</h2>
+<ol>
+<li>Stop the Velocity proxy and backend Paper servers.</li>
+<li>Copy <code>Nexus-Velocity.jar</code> into the Velocity proxy&#x27;s <code>plugins/</code> folder.</li>
+<li>Copy <code>Nexus-Bridge.jar</code> into each backend&#x27;s:</li>
+</ol>
+<p>   ```text</p>
+<p>   plugins/BedWarsNexus/addons/</p>
+<p>   ```</p>
+<ol>
+<li>Configure the same shared secret on the proxy and all backends using <code>NEXUS_BRIDGE_SECRET</code> / <code>velocity.shared-secret</code>.</li>
+<li>Ensure the secret is at least 16 characters, as required by the bundled guide.</li>
+<li>Start the backend servers and proxy, then inspect logs.</li>
+</ol>
+<h2>Backend network.yml</h2>
+<p>The included template has:</p>
+<pre><code>network:
+  velocity:
+    enabled: false
+    server-name: &quot;${NEXUS_SERVER_NAME:bw-1}&quot;
+    shared-secret: &quot;${NEXUS_BRIDGE_SECRET:}&quot;
+    heartbeat-interval-seconds: 10
+    channel: &quot;nexus:bridge&quot;</code></pre>
+<p>Enable the bridge for a proxy deployment and use a matching secret across all participating nodes. The exact proxy-side configuration file/key is not included in the supplied short Velocity guide; do not invent one. Follow the proxy plugin&#x27;s generated configuration if it creates one.</p>
+<h2>Security</h2>
+<ul>
+<li>Use a long random shared secret.</li>
+<li>Do not post the secret in screenshots, logs, GitHub, or support tickets.</li>
+<li>Keep backend servers protected from direct public access where practical.</li>
+<li>Use TLS/reverse proxy for dashboard traffic.</li>
+</ul></section>
+<section class="doc-section" id="section-9"><h1>Web Control Center</h1>
+<p>The package includes a built TypeScript/React/Vite client, a Node.js API server build, <code>package.json</code>, <code>Dockerfile</code>, and <code>docker-compose.yml</code>.</p>
+<p>The bundled guide describes 18 administrative views and these security controls:</p>
+<ul>
+<li>Salted <code>scrypt</code> password hashing</li>
+<li>HMAC-SHA256 signed Bearer session tokens</li>
+<li>CSRF validation using <code>X-CSRF-Token</code> on mutating endpoints</li>
+<li>IP-based rate limiting</li>
+<li>RBAC roles: <code>OWNER</code>, <code>ADMIN</code>, <code>MODERATOR</code>, <code>VIEWER</code></li>
+<li>Append-only audit stream using Server-Sent Events at <code>/api/events</code></li>
+</ul>
+<h2>Docker deployment</h2>
+<p>From the extracted package&#x27;s <code>WebDashboard/</code> directory:</p>
+<pre><code>export NEXUS_ADMIN_USER=admin
+export NEXUS_ADMIN_PASSWORD=&quot;replace-with-a-long-unique-password&quot;
+export NEXUS_SESSION_SECRET=&quot;$(openssl rand -hex 32)&quot;
+docker compose up --build -d</code></pre>
+<p>Set secrets securely in your deployment environment. Do not commit them to source control.</p>
+<h2>Authentication and CSRF</h2>
+<p>The project guide says <code>/api/health</code> and <code>/api/auth/login</code> are exceptions to the general authenticated API requirement. Other <code>/api/*</code> endpoints require authenticated sessions. State-changing requests require the <code>X-CSRF-Token</code> returned by <code>/api/auth/login</code>.</p>
+<p>If a mutating request returns HTTP 403, check that the request includes the correct CSRF header.</p>
+<h2>Production recommendations</h2>
+<ul>
+<li>Put the dashboard behind HTTPS/TLS.</li>
+<li>Use a reverse proxy and restrict administrative access.</li>
+<li>Use strong unique credentials and session secrets.</li>
+<li>Keep Docker images and host packages patched.</li>
+<li>Do not expose backend management ports unnecessarily.</li>
+<li>Confirm how the dashboard connects to the game server before assuming live push telemetry works.</li>
+</ul>
+<p>The project&#x27;s troubleshooting guide says authenticated REST APIs and SSE audit updates are present, while live Minecraft-to-web push telemetry should be deployed behind TLS/reverse proxy and uses <code>web.yml</code> token authentication.</p></section>
+<section class="doc-section" id="section-10"><h1>Permissions and Security</h1>
+<h2>Core permission nodes</h2>
+<p>The core JAR&#x27;s <code>plugin.yml</code> declares the following nodes. Each is set to <code>default: op</code> in the packaged descriptor.</p>
+<div class='table-wrap'><table><thead><tr><th>Permission</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>nexus.admin</code></td><td>Full administrative access</td></tr>
+<tr><td><code>nexus.setup</code></td><td>Arena scanning, auto-setup, validation</td></tr>
+<tr><td><code>nexus.arena.create</code></td><td>Create or clone arenas</td></tr>
+<tr><td><code>nexus.arena.delete</code></td><td>Delete arenas</td></tr>
+<tr><td><code>nexus.arena.reset</code></td><td>Reset arenas</td></tr>
+<tr><td><code>nexus.arena.edit</code></td><td>Enable, disable, inspect arenas</td></tr>
+<tr><td><code>nexus.match.start</code></td><td>Start or simulate matches</td></tr>
+<tr><td><code>nexus.match.stop</code></td><td>Stop matches</td></tr>
+<tr><td><code>nexus.player.inspect</code></td><td>Inspect player stats/history</td></tr>
+<tr><td><code>nexus.ranked.admin</code></td><td>Ranked administration</td></tr>
+<tr><td><code>nexus.tournament.admin</code></td><td>Tournament administration</td></tr>
+<tr><td><code>nexus.addon.manage</code></td><td>Manage optional add-ons</td></tr>
+<tr><td><code>nexus.backup</code></td><td>Create backups</td></tr>
+<tr><td><code>nexus.restore</code></td><td>Restore backups</td></tr>
+<tr><td><code>nexus.diagnostics</code></td><td>Health/performance diagnostics</td></tr>
+<tr><td><code>nexus.web.manage</code></td><td>Manage dashboard tokens/access</td></tr>
+</tbody></table></div>
+<p>Assign permissions with a permissions plugin such as LuckPerms. The bundled admin guide explicitly warns not to rely solely on OP.</p>
+<h2>Security behavior described by the project</h2>
+<ul>
+<li>Database, Redis, bridge, and dashboard secrets are intended to come from environment variables.</li>
+<li>Password hashing is documented as PBKDF2WithHmacSHA256 for the Java side and <code>scrypt</code> for the dashboard.</li>
+<li>Inter-server messages use HMAC-SHA256 signed envelopes and constant-time verification.</li>
+<li>SQL queries use prepared statements and allow-listed sort columns.</li>
+<li>Anti-exploit signals are evidence-logged for review; the template defaults to no automatic punishment and requires admin review.</li>
+<li>Dashboard state-changing endpoints require CSRF validation and RBAC.</li>
+</ul>
+<h2>Minimum hardening checklist</h2>
+<ul>
+<li>☐ Use unique strong database credentials.</li>
+<li>☐ Set a strong HMAC/bridge secret.</li>
+<li>☐ Set dashboard password and session secret from environment variables.</li>
+<li>☐ Use HTTPS for the dashboard.</li>
+<li>☐ Restrict dashboard access by firewall/reverse proxy.</li>
+<li>☐ Give staff only the permissions they need.</li>
+<li>☐ Back up configuration and database files.</li>
+<li>☐ Review audit logs and anti-exploit signals.</li>
+</ul></section>
+<section class="doc-section" id="section-11"><h1>Troubleshooting and Known Limitations</h1>
+<h2>Errors</h2>
+<h3><code>Unsupported class file major version 69</code></h3>
+<p>The bundled troubleshooting guide says to build and run with Java 25. Confirm <code>JAVA_HOME</code> points to OpenJDK/Temurin 25 and that the server process actually uses it.</p>
+<h3>Add-on is <code>FAILED</code> or <code>INCOMPATIBLE</code></h3>
+<p>Run:</p>
+<pre><code>/nexus addons</code></pre>
+<p>The project says this shows the isolated failure reason. Check API compatibility, descriptor ID/dependencies, and console stack trace.</p>
+<h3>Dashboard mutating request returns HTTP 403</h3>
+<p>Include the <code>X-CSRF-Token</code> header returned by <code>/api/auth/login</code> on state-changing requests.</p>
+<h2>Known limitations stated by the project</h2>
+<ol>
+<li><strong>Folia:</strong> Region-threading is not enabled or advertised because live region-scheduled testing on Folia 26.2 has not been executed.</li>
+<li><strong>Physical world rollback:</strong> Arena reset has safety guards and snapshot verification hooks, but a live chunk/schematic file copier must be connected through <code>WorldManagerAddon</code> for full physical block rollback.</li>
+<li><strong>Training bots:</strong> Bots are bounded, rule-based training simulations, not human-level AI or live NMS packet-spoofed fake players.</li>
+<li><strong>Live web telemetry:</strong> The web center has authenticated REST APIs and SSE audit updates. Live Minecraft-to-web push telemetry should be deployed behind TLS/reverse proxy and uses <code>web.yml</code> token authentication.</li>
+</ol>
+<h2>Before opening to the public</h2>
+<ul>
+<li>Test arena generation and scanning.</li>
+<li>Verify beds, spawns, generators, shops, upgrades, and team ownership manually.</li>
+<li>Test match start, finish, reconnect, and reset flows.</li>
+<li>Confirm database backup and restore.</li>
+<li>Verify permissions with non-OP test accounts.</li>
+<li>Test each add-on separately.</li>
+<li>Test dashboard authentication and CSRF.</li>
+<li>Review performance under expected player load.</li>
+</ul></section>
+<div class="footer">BEDWARS NEXUS X — INFINITY · Administrator Documentation · Verify commands and features on your deployed build.</div></main></div>
+<script>
+const sidebar=document.getElementById('sidebar');
+document.getElementById('menuBtn').addEventListener('click',()=>sidebar.classList.toggle('open'));
+document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));link.classList.add('active');sidebar.classList.remove('open')}));
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();document.querySelectorAll('.doc-section').forEach(s=>s.style.display=(!q||s.innerText.toLowerCase().includes(q))?'':'none');document.querySelectorAll('.nav-link').forEach(a=>{const s=document.querySelector(a.getAttribute('href'));a.style.display=(!q||(s&&s.style.display!=='none'))?'':'none'})});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-15% 0px -70% 0px'});
+document.querySelectorAll('.doc-section').forEach(s=>obs.observe(s));
+</script></body></html>
